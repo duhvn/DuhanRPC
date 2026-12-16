@@ -1,0 +1,136 @@
+<Page
+    x:Class="DuhanRPC.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="860" Margin="36,8,36,36" Spacing="16">
+
+            <TextBlock Text="Ayarlar" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <TextBlock Text="Durum görünümü" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Albüm kapağını göster" />
+                            <TextBlock
+                                Text="Şarkının kapak resmi Discord durumunda görünür."
+                                TextWrapping="Wrap"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="ArtToggle" Grid.Column="1" OnContent="Açık" OffContent="Kapalı" Toggled="Toggle_Toggled" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Senkronize şarkı sözleri" />
+                            <TextBlock
+                                Text="Güncel söz satırı, albüm kapağının üzerine gelince görünür. Bulunan sözler bilgisayarına kaydedilir."
+                                TextWrapping="Wrap"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="LyricsToggle" Grid.Column="1" OnContent="Açık" OffContent="Kapalı" Toggled="Toggle_Toggled" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="&quot;Spotify üzerinden oynat&quot; düğmesini göster" />
+                            <TextBlock
+                                Text="Durumuna bakan kişiler şarkıyı Spotify üzerinden açabilir."
+                                TextWrapping="Wrap"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="ButtonToggle" Grid.Column="1" OnContent="Açık" OffContent="Kapalı" Toggled="Toggle_Toggled" />
+                    </Grid>
+
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Şarkı sözleri" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="Kaydedilen sözler" />
+                        <TextBlock
+                            x:Name="LyricsInfoText"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="OpenLyricsButton" Content="Kaydedilen Sözler" Click="OpenLyricsButton_Click" />
+                        <Button x:Name="ClearLyricsButton" Content="Sözleri Kaldır" Click="ClearLyricsButton_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Uygulama" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Windows ile başlat" />
+                            <TextBlock
+                                Text="Bilgisayar açıldığında DuhanRPC arka planda kendiliğinden çalışır."
+                                TextWrapping="Wrap"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="StartupToggle" Grid.Column="1" OnContent="Açık" OffContent="Kapalı" Toggled="StartupToggle_Toggled" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Kapatınca tepsiye küçült" />
+                            <TextBlock
+                                Text="Pencereyi kapatsan da DuhanRPC arka planda çalışmaya devam eder. Tamamen çıkmak için tepsi simgesindeki menüyü kullan."
+                                TextWrapping="Wrap"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="TrayToggle" Grid.Column="1" OnContent="Açık" OffContent="Kapalı" Toggled="Toggle_Toggled" />
+                    </Grid>
+
+                    <ComboBox
+                        x:Name="ThemeBox"
+                        Header="Tema"
+                        MinWidth="200"
+                        SelectionChanged="ThemeBox_SelectionChanged">
+                        <ComboBoxItem Content="Sistemi kullan" Tag="System" />
+                        <ComboBoxItem Content="Açık" Tag="Light" />
+                        <ComboBoxItem Content="Koyu" Tag="Dark" />
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <TextBlock
+                x:Name="VersionText"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

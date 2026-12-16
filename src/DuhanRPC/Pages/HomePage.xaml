@@ -1,0 +1,182 @@
+<Page
+    x:Class="DuhanRPC.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="860" Margin="36,8,36,36" Spacing="16">
+
+            <TextBlock Text="Ana Sayfa" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="Discord'da göster" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            Text="Spotify'da dinlediğin şarkı Discord durumunda görünür."
+                            TextWrapping="Wrap"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <ToggleSwitch
+                        x:Name="ShareToggle"
+                        Grid.Column="1"
+                        OnContent="Açık"
+                        OffContent="Kapalı"
+                        Toggled="ShareToggle_Toggled" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Spotify" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Ellipse x:Name="SpotifyDot" Width="10" Height="10" VerticalAlignment="Center" />
+                            <TextBlock
+                                x:Name="SpotifyStatusText"
+                                Text="Bekleniyor"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Discord" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Ellipse x:Name="DiscordDot" Width="10" Height="10" VerticalAlignment="Center" />
+                            <TextBlock
+                                x:Name="DiscordStatusText"
+                                Text="Bekleniyor"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Discord önizlemesi" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock
+                            x:Name="ShareHint"
+                            Grid.Column="1"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border
+                            x:Name="ArtBorder"
+                            Width="96"
+                            Height="96"
+                            CornerRadius="8"
+                            Background="{ThemeResource ControlFillColorSecondaryBrush}">
+                            <Grid>
+                                <FontIcon
+                                    Glyph="&#xE8D6;"
+                                    FontSize="36"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                <Image x:Name="ArtImage" Stretch="UniformToFill" />
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock
+                                Text="Spotify dinliyor"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock
+                                x:Name="TrackTitle"
+                                Text="Çalan bir şey yok"
+                                TextTrimming="CharacterEllipsis"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock
+                                x:Name="TrackArtist"
+                                Text="Spotify'da bir şarkı başlat"
+                                TextTrimming="CharacterEllipsis"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                            <Grid Margin="0,8,0,0" ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    x:Name="PosText"
+                                    Text="0:00"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <ProgressBar
+                                    x:Name="TimeBar"
+                                    Grid.Column="1"
+                                    Value="0"
+                                    Maximum="1"
+                                    VerticalAlignment="Center" />
+                                <TextBlock
+                                    x:Name="DurText"
+                                    Grid.Column="2"
+                                    Text="0:00"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button
+                        x:Name="SearchButton"
+                        Content="Spotify üzerinden oynat"
+                        HorizontalAlignment="Stretch"
+                        IsEnabled="False"
+                        Click="SearchButton_Click" />
+                </StackPanel>
+            </Border>
+
+            <Border
+                x:Name="LyricsCard"
+                Style="{StaticResource CardBorderStyle}"
+                Padding="0"
+                Visibility="Collapsed">
+                <Grid Height="420">
+                    <ScrollViewer
+                        x:Name="LyricsScroll"
+                        VerticalScrollBarVisibility="Hidden"
+                        VerticalScrollMode="Enabled"
+                        HorizontalScrollMode="Disabled"
+                        HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="LyricsPanel" Padding="36,180,36,180" />
+                    </ScrollViewer>
+                    <TextBlock
+                        x:Name="LyricsMessage"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                        Margin="24"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
